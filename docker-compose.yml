@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    env_file:
+      - path: ./config/docker/.env
+        required: false
+    volumes:
+      - sockets:/sockets
+  web:
+    image: nginx:1.30-alpine
+    ports:
+      - "${PORT:-80}:80"
+    volumes:
+      - sockets:/sockets
+      - ./config/docker/nginx:/etc/nginx/conf.d
+    depends_on:
+      - app
+
+volumes:
+  sockets:

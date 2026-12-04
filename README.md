@@ -224,3 +224,22 @@ Add these variables to your host's app settings:
     Set to <code>enabled</code> to allow public registration. Default is disabled so not required if invite only.
   </dd>
 </dl>
+
+### Docker in Production
+There is a *docker-compose.yml* file and a *Dockerfile* for the app provided. The same environment variables will have to be added to your App Host's environment or you can also use a file at *config/docker/.env*.
+
+If you want to try it in development, make sure Docker and Docker Compose are installed, then set up two *.env* files.
+Set <code>PORT</code> in your root *.env* file. In addition, to set environment variables used by the app, use a file at *config/docker/.env*.
+There is an example in *config/docker*.
+
+Run from the project's directory:
+
+```sh
+docker compose up --build --detach
+
+# debug with
+docker compose logs
+
+# stop the app
+docker compose down
+```
