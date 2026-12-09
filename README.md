@@ -176,6 +176,14 @@ Add these variables to your host's app settings:
     Used by the mailer to send email verifications and subscription notifications. Example: <code>example.net</code>
   </dd>
   <dt>EMAIL_PASSWORD</dt>
+  <dt>EMAIL_PORT</dt>
+  <dd>
+    Example: <code>587</code>
+  </dd>
+  <dt>EMAIL_SERVER</dt>
+  <dd>
+    Example: <code>smtp.example.net</code>
+  </dd>
   <dt>EMAIL_USER_NAME</dt>
   <dd>
     Example: <code>noreply@example.net</code>

@@ -70,18 +70,18 @@ Rails.application.configure do
 
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options =
-    { host: ENV['FRONTEND_URL'] || 'taskshipper.com', port: 80 }
+    { host: ENV.fetch('FRONTEND_URL', 'taskshipper.com'), port: 80 }
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via
   # bin/rails credentials:edit.
   config.action_mailer.smtp_settings = {
+    address: ENV.fetch('EMAIL_SERVER', nil),
+    port: ENV.fetch('EMAIL_PORT', 587),
+    domain: ENV.fetch('EMAIL_DOMAIN', nil),
     user_name: ENV.fetch('EMAIL_USER_NAME', nil),
     password: ENV.fetch('EMAIL_PASSWORD', nil),
-    address: 'smtp.gmail.com',
-    port: 587,
     authentication: :plain,
-    domain: ENV.fetch('EMAIL_DOMAIN', nil),
-    enable_starttls_auto: true
+    enable_starttls: true
   }
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
