@@ -76,7 +76,7 @@ Rails.application.configure do
   # bin/rails credentials:edit.
   config.action_mailer.smtp_settings = {
     address: ENV.fetch('EMAIL_SERVER', nil),
-    port: ENV.fetch('EMAIL_PORT', nil),
+    port: ENV.fetch('EMAIL_PORT', 587),
     domain: ENV.fetch('EMAIL_DOMAIN', nil),
     user_name: ENV.fetch('EMAIL_USER_NAME', nil),
     password: ENV.fetch('EMAIL_PASSWORD', nil),
